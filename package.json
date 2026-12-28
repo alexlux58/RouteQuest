@@ -1,0 +1,23 @@
+{
+  "name": "routequest",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.js",
+    "start": "node server.js",
+    "test": "node --test test/*.test.js",
+    "test:sandbox": "node test/sandbox.mjs",
+    "test:convergence": "node test/convergence.mjs",
+    "test:enterprise": "node test/enterprise.mjs",
+    "test:live": "node test/live.mjs",
+    "test:follow": "node test/follow.mjs",
+    "test:capture": "node test/capture.mjs",
+    "test:protocols": "node test/protocols.mjs",
+    "test:browser": "node test/play.mjs"
+  },
+  "devDependencies": {
+    "@fontsource-variable/dm-sans": "5.3.1",
+    "playwright": "1.61.1"
+  }
+}

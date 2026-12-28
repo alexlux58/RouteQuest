@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0d1020">
+  <title>RouteQuest · Routing playground</title>
+  <link rel="icon" href="assets/logo.svg">
+  <link rel="preload" href="assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="academy.css">
+  <link rel="stylesheet" href="enterprise.css">
+  <link rel="stylesheet" href="live.css">
+  <link rel="stylesheet" href="capture.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="mast"><div class="mast-in wrap">
+    <a class="brand" href="#play" title="RouteQuest home"><img src="assets/logo.svg" alt="">Route<span>Quest</span></a>
+    <nav aria-label="Main navigation">
+      <button data-action="play" class="active" aria-current="page"><i data-icon="pad"></i>Play</button>
+      <button data-action="sandbox"><i data-icon="network"></i>Sandbox</button>
+      <button data-action="labs" title="Protocol labs"><i data-icon="flask"></i>Protocols</button>
+      <button data-action="missions"><i data-icon="grid"></i>Missions</button>
+      <button data-action="guide"><i data-icon="book"></i>Field guide</button>
+    </nav>
+    <div class="player">
+      <button data-action="profile" class="xp" title="Experience points and progress"><i data-icon="bolt"></i><b id="xp">0 XP</b></button>
+      <span class="vr"></span>
+      <button class="square" data-action="sound" id="sound" aria-label="Toggle sound"></button>
+      <button class="avatar" data-action="profile" title="My progress" aria-label="My progress"><canvas id="pilot" width="32" height="32"></canvas></button>
+    </div>
+  </div></header>
+  <main class="wrap" id="campaign">
+    <section class="brief">
+      <div class="intro">
+        <div class="kicker"><button data-action="missions" id="number"></button><span id="protocol" class="protocol"></span></div>
+        <h1 id="title"></h1>
+        <p id="task"></p>
+      </div>
+      <div class="tools">
+        <button data-action="reset" class="outline"><i data-icon="reset"></i>Reset</button>
+        <button data-action="hint" class="outline hint"><i data-icon="bulb"></i>Hint</button>
+      </div>
+    </section>
+    <div class="workspace">
+      <section id="world" aria-label="Interactive network map">
+        <div class="map" id="map">
+          <canvas id="landscape" aria-hidden="true"></canvas>
+          <canvas id="sky" aria-hidden="true"></canvas>
+          <svg id="wires" aria-hidden="true" width="100%" height="100%"></svg>
+          <div id="islands"></div>
+          <div id="costs"></div>
+          <div id="travellers"></div>
+          <div class="direction" id="direction"></div>
+          <button id="expand" data-action="expand" class="glass" aria-label="Expand map" title="Expand map"><i data-icon="expand"></i></button>
+          <div id="legend" class="legend"></div>
+          <button data-action="speed" class="glass" id="speed" title="Change packet speed"></button>
+          <div id="flight" role="status"></div>
+          <div id="popover" hidden></div>
+        </div>
+      </section>
+      <aside class="panel settings" id="config">
+        <div class="config-head"><i data-icon="sliders"></i><h2 id="settings-title"></h2><button data-action="guide" class="info" aria-label="Learn this concept" title="Learn this concept"><i data-icon="info"></i></button></div>
+        <p id="blurb"></p>
+        <div id="controls"></div>
+        <div class="config-bottom">
+          <button id="summary" data-action="explain"></button>
+          <button id="send" class="primary" data-action="send"></button>
+        </div>
+      </aside>
+      <aside class="panel settings" id="lesson" hidden></aside>
+    </div>
+    <section id="feedback" hidden aria-live="polite"></section>
+    <section class="panel data" id="data">
+      <div class="tabbar">
+        <div class="tabs">
+          <button data-action="table" class="active" id="table-tab"><i data-icon="table"></i>Routing table</button>
+          <button data-action="trace" id="trace-tab"><i data-icon="pulse"></i>Packet trace<span id="trace-count"></span></button>
+        </div>
+        <div id="table-tools"></div>
+      </div>
+      <div id="view"></div>
+    </section>
+    <footer><span>RouteQuest · IPv4 learning simulator</span><button data-action="about">Model &amp; references <i data-icon="right"></i></button></footer>
+  </main>
+  <main class="wrap" id="sandbox" hidden></main>
+  <main class="wrap" id="academy" hidden></main>
+  <dialog id="modal" aria-labelledby="modal-title"></dialog>
+</body>
+</html>
